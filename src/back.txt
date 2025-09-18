@@ -1,0 +1,132 @@
+// src/components/TimelineFirstDiv.jsx
+"use client";
+import React from "react";
+import Image from "next/image";
+
+function TimelineFirstDiv() {
+    const timelineItems = [
+        {
+            src: "/assets/timelineimg1.png",
+            date: "2014",
+            title: "Founded Next Generation, CILT Bangladesh",
+            text: "Tanjil established the Next Generation (previously Young Professionals Forum) of CILT Bangladesh, creating a platform for young professionals to network, collaborate, and grow within the logistics and transport sector. His vision was to empower emerging leaders and give them a stronger voice in the industry.",
+        },
+        {
+            src: "/assets/timelineimg2.png",
+            date: "2017",
+            title: "Runner-up, CILT International Young Achiever of the Year (Macao)",
+            text: "Representing Bangladesh on a global stage, Tanjil’s leadership and contributions to the maritime and logistics sector earned him the Runner-up award at the prestigious CILT International Convention in Macao. This recognition highlighted his role in inspiring the next generation of professionals.",
+        },
+        {
+            src: "/assets/timelineimg3.png",
+            date: "2018",
+            title: "Became CMILT, introduced CILT International Diploma programs in Bangladesh",
+            text: "Awarded the Chartered Member status of CILT (CMILT), Tanjil became one of the youngest professionals in Bangladesh to achieve this honor. That same year, he championed the launch of CILT International Diploma and Advanced Diploma programs, opening new opportunities for capacity building in the country.",
+        },
+        {
+            src: "/assets/timelineimg4.png",
+            date: "2025",
+            title: "Featured in CILT Centenary Success Stories",
+            text: "Tanjil’s outstanding efforts and achievements were recognized globally when he was featured in the CILT International Centenary Success Stories. This acknowledgment cemented his position as one of the rising leaders making a significant impact in logistics and transport worldwide.",
+        },
+        {
+            src: "/assets/timelineimg5.png",
+            date: "2025",
+            title: "Appointed Managing Director, Interport Group",
+            text: "Tanjil took on the leadership role at Interport Group, guiding the company’s operations in marine claims, surveys, port agency, and logistics solutions. His appointment as Managing Director marked the continuation of a strong family legacy while steering the company toward innovation and sustainable growth.",
+        },
+    ];
+
+    const itemHeight = 300; // height of each timeline image
+    const verticalSpacing = 150; // fixed vertical spacing between items
+    const extraSpace = 80; // extra space above first and below last item
+
+    // Calculate container height dynamically
+    const containerHeight =
+        timelineItems.length * itemHeight +
+        (timelineItems.length - 1) * verticalSpacing +
+        extraSpace * 2; // add extra space top & bottom
+
+    return (
+        <div className="w-full flex justify-center py-16 relative">
+            {/* Center container div → first div */}
+            <div
+                className="relative w-[28%]"
+                style={{ height: `${containerHeight}px` }}
+            >
+                {/* Background image fills container */}
+                <Image
+                    src="/assets/timelinewave.png"
+                    alt="Timeline background"
+                    fill
+                    className="object-fill"
+                />
+
+                {/* Child div → timeline items */}
+                <div className="relative w-full h-full">
+                    {timelineItems.map((item, index) => {
+                        const isRight = index % 2 === 0; // even → right, odd → left
+                        const left = isRight ? "50%" : "0%";
+                        const transformX = isRight ? "translateX(0%)" : "translateX(-50%)";
+
+                        // top position = extraSpace + cumulative height of previous items + spacing
+                        const topPosition = extraSpace + index * (itemHeight + verticalSpacing);
+
+                        return (
+                            <React.Fragment key={index}>
+                                {/* Timeline Image + Date */}
+                                <div
+                                    className="absolute flex items-center"
+                                    style={{
+                                        top: `${topPosition}px`,
+                                        left: left,
+                                        transform: transformX,
+                                    }}
+                                >
+                                    {/* Date on opposite side of image */}
+                                    <span
+                                        className={`absolute text-white font-anton text-[80px] -rotate-90`}
+                                        style={{
+                                            top: "50%",
+                                            [isRight ? "left" : "right"]: "-12rem",
+                                            transformOrigin: "center center",
+                                        }}
+                                    >
+                                        {item.date}
+                                    </span>
+
+                                    {/* Image */}
+                                    <div className="relative w-[550px] h-[350px]">
+                                        <Image
+                                            src={item.src}
+                                            alt={`Timeline step ${index + 1}`}
+                                            fill
+                                            className="object-cover rounded-xl shadow-lg"
+                                        />
+                                    </div>
+                                </div>
+
+                                {/* Title + Text outside the container */}
+                                <div
+                                    className="absolute w-[400px] "
+                                    style={{
+                                        top: `${topPosition + itemHeight / 2}px`,
+                                        transform: "translateY(-50%)",
+                                        // outside left for even, outside right for odd
+                                        left: isRight ? "-440px" : "calc(100% + 40px)",
+                                        textAlign: isRight ? "right" : "left",
+                                    }}
+                                >
+                                    <h3 className=" text-2xl font-anton text-[#003EEE] mb-2">{item.title}</h3>
+                                    <p className="text-base text-[#4D4845]">{item.text}</p>
+                                </div>
+                            </React.Fragment>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default TimelineFirstDiv;
